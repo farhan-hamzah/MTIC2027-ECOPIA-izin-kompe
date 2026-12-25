@@ -394,6 +394,7 @@ def _finish_stage(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Batch digitize paper ECG images with Open-ECG-Digitizer.")
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument("--gt-signals", type=Path, default=PTBXL_SIGNAL_PATH, help="Ground-truth (N, 1000, 12) float32 mV array")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--prefix", type=str, default="digitized_all")
     parser.add_argument("--device", type=str, default="cpu", help="cpu or cuda:0")
@@ -471,7 +472,7 @@ def main() -> None:
     wrapper = build_digitizer(device=args.device, target_num_samples=1000, resample_size=args.resample_size)
     print(f"[03_digitize] Model loaded in {time.perf_counter() - t_load0:.2f}s on {args.device}")
 
-    X_gt = np.load(PTBXL_SIGNAL_PATH, mmap_mode="r")
+    X_gt = np.load(args.gt_signals, mmap_mode="r")
 
     t_run0 = time.perf_counter()
     processed_now = 0

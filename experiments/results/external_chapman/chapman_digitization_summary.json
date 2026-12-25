@@ -1,0 +1,29 @@
+{
+  "overall_n": 1300,
+  "by_condition": {
+    "chapman_clean": {
+      "n": 1000,
+      "success_rate": 1.0,
+      "mean_pearson_r": 0.9751363742624981,
+      "median_pearson_r": 0.9779087517506846,
+      "mean_zero_shift_r": 0.9661842324288127,
+      "mean_snr_db": 14.29693897259493,
+      "median_snr_db": 13.895498673624534,
+      "mean_rmse_mv": 0.04918324677953384,
+      "lead_recovery_rate": 0.988,
+      "valid_sample_fraction": 0.31083333333333335
+    },
+    "chapman_degraded": {
+      "n": 300,
+      "success_rate": 1.0,
+      "mean_pearson_r": 0.9492295181010597,
+      "median_pearson_r": 0.9544304363244801,
+      "mean_zero_shift_r": 0.9324318495300632,
+      "mean_snr_db": 11.1712729285785,
+      "median_snr_db": 10.72419454599197,
+      "mean_rmse_mv": 0.06650782841419821,
+      "lead_recovery_rate": 0.9869444444444444,
+      "valid_sample_fraction": 0.3115888888888889
+    }
+  }
+}

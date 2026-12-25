@@ -21,6 +21,8 @@ All datasets, code, and pretrained weights strictly comply with [`access.md`](./
     ├── 04_mtic_end2end_inference.py   # End-to-end diagnostic benchmark (Naive vs Layout-Aware)
     ├── 05_mtic_uq_experiments.py      # E2E Digitized ClassCover, Selective Abstention (AURC) & Calibration
     ├── 06_mtic_xai_experiments.py     # Integrated Gradients / Grad-CAM Faithfulness & Paper-ECG Overlays
+    ├── 07_fetch_chapman_s3.py         # Selective parallel AWS S3 fetch (Chapman-Shaoxing & Ningbo, China)
+    ├── 08_chapman_external_end2end.py # Zero-shot cross-country E2E benchmark & UQ audit
     ├── models/
     │   └── norm_stats_folds1_8.npz    # Per-lead normalization statistics fitted strictly on Folds 1–8
     └── results/
@@ -28,7 +30,8 @@ All datasets, code, and pretrained weights strictly comply with [`access.md`](./
         ├── digitization/              # Digitization SNR / Pearson r metrics (4,804 images)
         ├── end2end/                   # End-to-end Clean Scan & Degraded Mobile Photo benchmark
         ├── uq/                        # ClassCover, Selective Abstention, Calibration tables & 300 DPI figures
-        └── xai/                       # Faithfulness metrics, Lead-Importance matrix & 6 Paper-ECG Case Cards
+        ├── xai/                       # Faithfulness metrics, Lead-Importance matrix & 6 Paper-ECG Case Cards
+        └── external_chapman/          # Zero-shot cross-country validation tables & 300 DPI figures (China)
 ```
 
 ---
@@ -56,6 +59,25 @@ All datasets, code, and pretrained weights strictly comply with [`access.md`](./
 - **Quality-Gate Selective Abstention (`u_app_score`):** Cuts Hamming-Error AURC by **−53.4%** (Clean) and **−47.1%** (Mobile Photos); detects Degraded Mobile Photos with **AUROC `0.9983`** (`u_dig_valid`) and auto-escalates `3.75×` more degraded photos for retake/referral.
 - **XAI Faithfulness (N=250 Fold 10 Digitized True Positives):** Ensemble Integrated Gradients **Deletion AUC `0.3756`** (−37.1% vs Random `0.5972`, p = 1.36×10⁻⁴¹); 1D Grad-CAM **Insertion AUC `0.7428`**, IG **`0.7184`** (+21.0% vs Random, p = 4.22×10⁻³⁹). Lead attribution recovers clinical Sokolow-Lyon LVH leads (`V5 20.7%, V6 17.8%, V1 13.4%`) directly from digitized paper ECGs.
 
+### 4. Cross-Country Zero-Shot External Validation (Germany PTB-XL → China Chapman-Shaoxing & Ningbo, CC BY 4.0)
+Stratified external cohort of **1,000 12-lead ECGs** (NORM 324, MI 123 [100% of all MI in the 45,152-record database], STTC 394, CD 281, HYP 226) fetched selectively from public AWS S3 (`ecg-arrhythmia/1.0.0`), zero overlap with PTB-XL or CODE-15%, evaluated **100% zero-shot** with frozen PTB-XL Folds 1–8 models and Fold-9 calibration:
+- **GPU Digitization (1,300/1,300, 100% success):**
+  - Clean Paper Scans (N=1,000): Pearson **r = 0.9751**, SNR **14.30 dB**, Lead Recovery **98.80%**
+  - Degraded Mobile Photos (N=300): Pearson **r = 0.9492**, SNR **11.17 dB**, Lead Recovery **98.69%**
+- **Zero-Shot End-to-End Classification:**
+  | Condition | Pipeline | Macro AUROC (95% CI) | Macro AUPRC | Macro F1 | MI AUROC | HYP AUROC |
+  | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+  | Digital 10s Oracle (N=1,000) | Dual-Suite 12-Model | **0.8871** (0.8755–0.8985) | 0.7400 | 0.6638 | 0.912 | 0.952 |
+  | Clean Paper Scans (N=1,000) | Naive E2E (`full10s`, 12-ch) | 0.8148 (0.7992–0.8296) | 0.6375 | 0.5882 | 0.807 | 0.913 |
+  | **Clean Paper Scans (N=1,000)** | **Proposed Layout-Aware (`layout3x4`, 24-ch)** | **0.8810** *(eq: `0.8823`)* | **0.7324** | **0.6572** | **0.908** | **0.940** |
+  | Degraded Mobile Photos (N=300) | Naive E2E (`full10s`, 12-ch) | 0.8080 (0.7794–0.8365) | 0.6476 | 0.5940 | 0.779 | 0.911 |
+  | **Degraded Mobile Photos (N=300)** | **Proposed Layout-Aware (`layout3x4`, 24-ch)** | **0.8736** (0.8508–0.8956) | **0.7370** | **0.6497** | **0.893** | **0.941** |
+  - Paired bootstrap (2,000×): **Clean +0.0661 AUROC** (`[+0.0584, +0.0743]`, p < 0.001) | **Mobile Photo +0.0656 AUROC** (`[+0.0490, +0.0811]`, p < 0.001; vs Digital 10s Oracle gap `−0.0079`, p = 0.085, *statistically indistinguishable*).
+- **Zero-Shot Cross-Country UQ (Frozen PTB-XL Fold-9 Thresholds):**
+  - **ClassCover-PAC (δ=0.05):** **Macro Coverage `90.1%`** (Clean, |Γ|=2.46) / **`87.7%`** (Mobile Photo, |Γ|=2.48) vs Fixed `70.4%`/`66.2%` and Pooled `85.1%`/`83.4%`.
+  - **Quality-Gate Abstention (`u_app_score`):** Cuts Hamming-Error AURC by **−14.9%** (Clean: AUROC `0.8810 → 0.9016` at 80% coverage) and **−14.0%** (Mobile Photo: `0.8736 → 0.8952`).
+  - **Physical Photo Quality Gate (`u_dig_valid`):** **AUROC `0.9957`** (Clean vs Degraded), auto-flagging **`34.3%` Mobile Photos vs `9.2%` Clean Scans** (`3.73×` automatic retake/referral escalation).
+
 ---
 
 ## Reproducing Large Artifacts (Excluded from Git)
@@ -67,3 +89,4 @@ All datasets, code, and pretrained weights strictly comply with [`access.md`](./
    - `experiments/04_mtic_end2end_inference.py`
    - `experiments/05_mtic_uq_experiments.py`
    - `experiments/06_mtic_xai_experiments.py`
+   - *(Optional External Validation)* `experiments/07_fetch_chapman_s3.py` → `experiments/08_chapman_external_end2end.py`
