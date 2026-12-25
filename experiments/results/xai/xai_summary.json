@@ -1,0 +1,410 @@
+{
+  "elapsed_s": 190.01,
+  "n_evaluated": 250,
+  "faithfulness": {
+    "ig": {
+      "deletion_auc": 0.37563181237392135,
+      "deletion_auc_std": 0.18329403236354758,
+      "insertion_auc": 0.7183834324527533,
+      "insertion_auc_std": 0.20952436160970608,
+      "del_at_20pct": 0.5519094467163086,
+      "ins_at_20pct": 0.7002500295639038
+    },
+    "ixg": {
+      "deletion_auc": 0.3959812493797392,
+      "deletion_auc_std": 0.19851790567254843,
+      "insertion_auc": 0.7118134544104336,
+      "insertion_auc_std": 0.20530795404455274,
+      "del_at_20pct": 0.5655770301818848,
+      "ins_at_20pct": 0.6847068071365356
+    },
+    "gradcam": {
+      "deletion_auc": 0.4394051803492009,
+      "deletion_auc_std": 0.2348009675183256,
+      "insertion_auc": 0.7428451090872288,
+      "insertion_auc_std": 0.19459274039686278,
+      "del_at_20pct": 0.5710683465003967,
+      "ins_at_20pct": 0.7296531796455383
+    },
+    "random": {
+      "deletion_auc": 0.5971906616844237,
+      "deletion_auc_std": 0.21726105251530958,
+      "insertion_auc": 0.5936261925701052,
+      "insertion_auc_std": 0.21361953115774046,
+      "del_at_20pct": 0.7342709898948669,
+      "ins_at_20pct": 0.4535391926765442
+    }
+  },
+  "wilcoxon_ig_vs_random": {
+    "deletion_auc_p": 1.3627612645291026e-41,
+    "insertion_auc_p": 4.221269904809818e-39
+  },
+  "lead_occlusion_spearman": {
+    "overall_mean": 0.22120753189416592,
+    "overall_median": 0.2412587412587413,
+    "per_class_median": {
+      "NORM": 0.06643356643356645,
+      "MI": 0.24825174825174828,
+      "STTC": 0.2027972027972028,
+      "CD": 0.2027972027972028,
+      "HYP": 0.4825174825174825
+    },
+    "per_class_mean": {
+      "NORM": 0.06545454545454547,
+      "MI": 0.23188811188811187,
+      "STTC": 0.10414427677585575,
+      "CD": 0.23643883724042836,
+      "HYP": 0.46811188811188814
+    }
+  },
+  "top_5_leads_per_disease": {
+    "NORM": [
+      {
+        "lead": "V2",
+        "share_pct": 11.29
+      },
+      {
+        "lead": "V1",
+        "share_pct": 11.18
+      },
+      {
+        "lead": "V3",
+        "share_pct": 10.96
+      },
+      {
+        "lead": "V6",
+        "share_pct": 9.53
+      },
+      {
+        "lead": "V5",
+        "share_pct": 9.19
+      }
+    ],
+    "MI": [
+      {
+        "lead": "V1",
+        "share_pct": 20.13
+      },
+      {
+        "lead": "V2",
+        "share_pct": 15.26
+      },
+      {
+        "lead": "V3",
+        "share_pct": 13.35
+      },
+      {
+        "lead": "aVL",
+        "share_pct": 9.04
+      },
+      {
+        "lead": "aVF",
+        "share_pct": 7.35
+      }
+    ],
+    "STTC": [
+      {
+        "lead": "V6",
+        "share_pct": 13.37
+      },
+      {
+        "lead": "V2",
+        "share_pct": 11.05
+      },
+      {
+        "lead": "V1",
+        "share_pct": 11.01
+      },
+      {
+        "lead": "V5",
+        "share_pct": 11.0
+      },
+      {
+        "lead": "V3",
+        "share_pct": 9.71
+      }
+    ],
+    "CD": [
+      {
+        "lead": "V1",
+        "share_pct": 22.78
+      },
+      {
+        "lead": "V2",
+        "share_pct": 15.14
+      },
+      {
+        "lead": "V3",
+        "share_pct": 9.19
+      },
+      {
+        "lead": "aVF",
+        "share_pct": 8.77
+      },
+      {
+        "lead": "II",
+        "share_pct": 8.36
+      }
+    ],
+    "HYP": [
+      {
+        "lead": "V5",
+        "share_pct": 20.67
+      },
+      {
+        "lead": "V6",
+        "share_pct": 17.79
+      },
+      {
+        "lead": "V1",
+        "share_pct": 13.4
+      },
+      {
+        "lead": "V2",
+        "share_pct": 8.3
+      },
+      {
+        "lead": "V3",
+        "share_pct": 6.04
+      }
+    ]
+  },
+  "lead_importance_matrix_pct": {
+    "NORM": {
+      "I": 4.749,
+      "II": 8.787,
+      "III": 4.913,
+      "aVR": 8.425,
+      "aVL": 6.044,
+      "aVF": 6.431,
+      "V1": 11.178,
+      "V2": 11.289,
+      "V3": 10.964,
+      "V4": 8.493,
+      "V5": 9.193,
+      "V6": 9.532
+    },
+    "MI": {
+      "I": 4.295,
+      "II": 6.693,
+      "III": 5.559,
+      "aVR": 5.652,
+      "aVL": 9.045,
+      "aVF": 7.354,
+      "V1": 20.13,
+      "V2": 15.26,
+      "V3": 13.353,
+      "V4": 4.382,
+      "V5": 3.813,
+      "V6": 4.464
+    },
+    "STTC": {
+      "I": 4.568,
+      "II": 7.885,
+      "III": 4.286,
+      "aVR": 6.66,
+      "aVL": 6.149,
+      "aVF": 6.601,
+      "V1": 11.008,
+      "V2": 11.051,
+      "V3": 9.707,
+      "V4": 7.714,
+      "V5": 11.001,
+      "V6": 13.371
+    },
+    "CD": {
+      "I": 4.523,
+      "II": 8.355,
+      "III": 5.784,
+      "aVR": 6.124,
+      "aVL": 5.957,
+      "aVF": 8.765,
+      "V1": 22.779,
+      "V2": 15.142,
+      "V3": 9.189,
+      "V4": 3.505,
+      "V5": 4.59,
+      "V6": 5.287
+    },
+    "HYP": {
+      "I": 4.069,
+      "II": 5.683,
+      "III": 3.91,
+      "aVR": 4.98,
+      "aVL": 4.85,
+      "aVF": 4.813,
+      "V1": 13.398,
+      "V2": 8.303,
+      "V3": 6.044,
+      "V4": 5.488,
+      "V5": 20.669,
+      "V6": 17.793
+    }
+  },
+  "case_cards": [
+    {
+      "file": "D:\\farhanhamzah\\static-annava\\MTIC\\experiments\\results\\xai\\case_card_1_MI.png",
+      "title": "Case 1: Myocardial Infarction (MI)",
+      "manifest_idx": 3460,
+      "ecg_id": 12197,
+      "condition": "clean",
+      "explained_class": "MI",
+      "top_lead": "V1",
+      "true_labels": [
+        "MI"
+      ],
+      "cc90_set": [
+        "MI",
+        "CD",
+        "HYP"
+      ],
+      "probs": {
+        "NORM": 0.0159,
+        "MI": 0.9909,
+        "STTC": 0.0378,
+        "CD": 0.1691,
+        "HYP": 0.062
+      },
+      "u_app_pct": 0.4557,
+      "triage_flag_90": false,
+      "snr_db": 20.13
+    },
+    {
+      "file": "D:\\farhanhamzah\\static-annava\\MTIC\\experiments\\results\\xai\\case_card_2_STTC.png",
+      "title": "Case 2: ST/T Change (STTC)",
+      "manifest_idx": 3253,
+      "ecg_id": 10054,
+      "condition": "clean",
+      "explained_class": "STTC",
+      "top_lead": "V6",
+      "true_labels": [
+        "STTC"
+      ],
+      "cc90_set": [
+        "STTC",
+        "HYP"
+      ],
+      "probs": {
+        "NORM": 0.0191,
+        "MI": 0.0815,
+        "STTC": 0.9387,
+        "CD": 0.1055,
+        "HYP": 0.1319
+      },
+      "u_app_pct": 0.4748,
+      "triage_flag_90": false,
+      "snr_db": 16.9
+    },
+    {
+      "file": "D:\\farhanhamzah\\static-annava\\MTIC\\experiments\\results\\xai\\case_card_3_CD.png",
+      "title": "Case 3: Conduction Disturbance (CD)",
+      "manifest_idx": 3285,
+      "ecg_id": 10283,
+      "condition": "clean",
+      "explained_class": "CD",
+      "top_lead": "V1",
+      "true_labels": [
+        "CD"
+      ],
+      "cc90_set": [
+        "CD",
+        "HYP"
+      ],
+      "probs": {
+        "NORM": 0.0275,
+        "MI": 0.0077,
+        "STTC": 0.0195,
+        "CD": 0.989,
+        "HYP": 0.1554
+      },
+      "u_app_pct": 0.2651,
+      "triage_flag_90": false,
+      "snr_db": 24.95
+    },
+    {
+      "file": "D:\\farhanhamzah\\static-annava\\MTIC\\experiments\\results\\xai\\case_card_4_HYP.png",
+      "title": "Case 4: Ventricular Hypertrophy (HYP)",
+      "manifest_idx": 2633,
+      "ecg_id": 3867,
+      "condition": "clean",
+      "explained_class": "HYP",
+      "top_lead": "V5",
+      "true_labels": [
+        "STTC",
+        "HYP"
+      ],
+      "cc90_set": [
+        "STTC",
+        "HYP"
+      ],
+      "probs": {
+        "NORM": 0.0256,
+        "MI": 0.1236,
+        "STTC": 0.9136,
+        "CD": 0.039,
+        "HYP": 0.918
+      },
+      "u_app_pct": 0.4567,
+      "triage_flag_90": false,
+      "snr_db": 18.06
+    },
+    {
+      "file": "D:\\farhanhamzah\\static-annava\\MTIC\\experiments\\results\\xai\\case_card_5_multilabel.png",
+      "title": "Case 5: Multi-Label Pathology (Co-Occurring Disease)",
+      "manifest_idx": 3689,
+      "ecg_id": 14534,
+      "condition": "clean",
+      "explained_class": "MI",
+      "top_lead": "V1",
+      "true_labels": [
+        "MI",
+        "CD"
+      ],
+      "cc90_set": [
+        "MI",
+        "STTC",
+        "CD",
+        "HYP"
+      ],
+      "probs": {
+        "NORM": 0.0117,
+        "MI": 0.9552,
+        "STTC": 0.1706,
+        "CD": 0.9816,
+        "HYP": 0.2756
+      },
+      "u_app_pct": 0.6249,
+      "triage_flag_90": false,
+      "snr_db": 20.36
+    },
+    {
+      "file": "D:\\farhanhamzah\\static-annava\\MTIC\\experiments\\results\\xai\\case_card_6_degraded_abstain.png",
+      "title": "Case 6: Degraded Mobile Photo \u2014 Quality-Gate Abstention",
+      "manifest_idx": 4455,
+      "ecg_id": 5087,
+      "condition": "degraded",
+      "explained_class": "MI",
+      "top_lead": "V1",
+      "true_labels": [
+        "STTC",
+        "HYP"
+      ],
+      "cc90_set": [
+        "MI",
+        "STTC",
+        "CD",
+        "HYP"
+      ],
+      "probs": {
+        "NORM": 0.0263,
+        "MI": 0.9071,
+        "STTC": 0.571,
+        "CD": 0.5311,
+        "HYP": 0.5876
+      },
+      "u_app_pct": 0.9995,
+      "triage_flag_90": true,
+      "snr_db": 11.44
+    }
+  ]
+}

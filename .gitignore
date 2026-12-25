@@ -1,0 +1,24 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Large archives, third-party vendored repos & raw/rendered data
+*.zip
+workspace/
+mtic_2027-guidebook_mahasiswa_umum.pdf
+
+# Rendered paper ECG images (~1.2 GB; reproduce with 02_render_paper_ecgs.py)
+experiments/data_images/
+
+# Trained PyTorch checkpoints (~214 MB; reproduce with 01_train_sota_ptbxl.py)
+experiments/models/*.pt
+
+# Large digitized numpy arrays (>50-220 MB; reproduce with 03_digitize_paper_ecgs.py)
+experiments/results/digitization/digitized_all_signals_100hz.npy
+experiments/results/digitization/digitized_all_valid_mask.npy
+
+# Intermediate CPU smoke-test artifacts
+experiments/results/digitization/smoke_cpu_*
+experiments/results/digitization/verify_cpu_*

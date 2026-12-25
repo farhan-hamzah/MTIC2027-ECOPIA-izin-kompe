@@ -1,0 +1,24 @@
+CODE
+Open-ECG-Digitizer: https://github.com/Ahus-AIM/Open-ECG-Digitizer
+ECG-Digitiser: https://github.com/felixkrones/ECG-Digitiser
+PTB-XL benchmark: https://github.com/helme/ecg_ptbxl_benchmarking
+AIMED: https://github.com/fmenegui/aimed_physionet2024
+
+TRAINED MODELS
+Digitizer, Open-ECG-Digitizer: https://github.com/Ahus-AIM/Open-ECG-Digitizer/raw/main/weights/unet_weights_07072025.pt
+Lead name model: https://github.com/Ahus-AIM/Open-ECG-Digitizer/raw/main/weights/lead_name_unet_weights_07072025.pt
+Digitizer, ECG-Digitiser M1: https://github.com/felixkrones/ECG-Digitiser/raw/main/models/M1/nnUNet_results/Dataset500_Signals/nnUNetTrainer__nnUNetPlans__2d/fold_0/checkpoint_final.pth
+Digitizer, ECG-Digitiser M3: https://github.com/felixkrones/ECG-Digitiser/raw/main/models/M3/nnUNet_results/Dataset500_Signals/nnUNetTrainer__nnUNetPlans__2d/fold_all/checkpoint_final.pth
+Classifiers, PTB-XL five superclasses: https://huggingface.co/yunussgultekiin/ptbxl-ecg-cardiac-condition-detection
+https://huggingface.co/Steenslid/ecg-ptbxl-classification
+Image classifier: https://huggingface.co/fmenegui/cinc_of5
+
+MODELS AND PREDICTIONS
+https://datacloud.hhi.fraunhofer.de/s/gLkjQL94d7FXBbS
+
+DATASETS
+PTB-XL: https://physionet.org/content/ptb-xl/1.0.3/
+ECG-Image-Database: https://www.kaggle.com/datasets/physionet/ecg-image-database
+Open-ECG-Digitizer dev set: https://huggingface.co/datasets/Ahus-AIM/Open-ECG-Digitizer-Development-Dataset
+SynthECG: https://doi.org/10.5281/zenodo.15484519
+PM-ECG-ID: https://zenodo.org/records/13617673
